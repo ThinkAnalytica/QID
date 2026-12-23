@@ -5,13 +5,14 @@
 <h1 align="center">Qid</h1>
 
 <p align="center">
-  <b>An experimental coin, designed so that anyone can mine it on an ordinary computer.</b><br>
-  The future home of its node and miner, and a look at the explorer we are building for it.
+  <b>A research project for digital cash. Can ordinary computers verify quantum work?</b><br>
+  The future home of its testnet code, and a look at the explorer we are building for it.
 </p>
 
 <p align="center">
+  <a href="#two-testnets">Two testnets</a> ·
   <a href="#see-the-chain">See the chain</a> ·
-  <a href="#the-node-and-miner">The node and miner</a> ·
+  <a href="#the-randomx-testnet-node">The node</a> ·
   <a href="#run-it">Run it</a> ·
   <a href="#the-rules">The rules</a> ·
   <a href="#roadmap">Roadmap</a> ·
@@ -23,14 +24,34 @@
 </p>
 
 > [!IMPORTANT]
-> **The node and miner code is not in this repository yet. It is coming soon.** For now there is only this page and its pictures.
-> Today the node runs only as a private test network, a *devnet*, on our own computer. There is no public network, no Qid have
-> been created, and there is nothing to buy.
+> **Research stage. No mainnet exists, no Qid exist, and there is nothing to buy.**
+> The code isn't in this repository yet; for now there is only this page and its pictures.
 >
 > **Qid is an experiment. We will never push an exchange listing.** Qid is for mining, holding and using as currency, not for
 > price speculation.
 
 ---
+
+## Two testnets
+
+A testnet is a network for testing, and its units have no value. Qid has two, because it asks two questions. Only RandomQ can lead
+to a mainnet, a network whose units are meant to be used as money.
+
+| | RandomX testnet | RandomQ testnet |
+|---|---|---|
+| **Its job** | A classical reference: how a network behaves when computers crash, split or cheat | To measure what it costs an ordinary computer to check work done by a quantum processor |
+| **Computers** | Ordinary processors | Simulators and comparison programs first, quantum processors later |
+| **Order of records** | Proof of work | One designated sequencer, checked by two followers. That is not decentralised |
+| **Today** | Runs privately on one computer | In development. It has not run yet |
+| **Can you join?** | Not yet. Target: February or March 2027, if its checks are passed by then | Not yet. No date is set |
+| **Can it become a mainnet?** | **No, never** | Only if independent testing supports it. The target is 2030 |
+
+If RandomQ isn't ready in 2030, the launch waits. RandomX does not step in, and no test balance ever turns into Qid.
+
+> [!NOTE]
+> Checking RandomQ on a laptop, at a size that matters, is what we hope to achieve. **We have not shown that it is possible.**
+> [How one experiment would run](https://thinkanalytica.com/randomq/) · [What has run so far](https://thinkanalytica.com/evidence/) ·
+> [The whitepaper, draft 0.5](https://whitepaper.qid.cash/)
 
 ## See the chain
 
@@ -43,8 +64,8 @@ You fly through it, and you reshape it by typing code.
 > including the qubits: the 8,192-bit Genesis field comes from a demo ceremony that used a simulated device. Only the emission
 > schedule is real. Connecting the explorer to real blocks is planned.
 
-Everything in it stands for a part of Qid's design. Private transfers, their proofs and the Genesis 8192 block are not in the node
-yet:
+It shows a chain like the one on the RandomX testnet, and everything in it stands for a part of Qid's design. Private transfers,
+their proofs and the Genesis 8192 block are not in the node yet:
 
 | What you see | What it is |
 |---|---|
@@ -106,9 +127,9 @@ When a round settles, everything stops dead so you can read who won. Then it all
 <p align="center"><img src="docs/phone.webp" width="260" alt="The explorer on a phone: the corridor, a block window, the prompt and six keycap buttons"></p>
 </details>
 
-## The node and miner
+## The RandomX testnet node
 
-One program does both jobs. It keeps the chain, checks every rule, talks to other nodes, and mines too, unless you turn mining
+This is the software of the RandomX testnet. What it mines are test units without value. One program does both jobs. It keeps the chain, checks every rule, talks to other nodes, and mines too, unless you turn mining
 off. It is written in Rust.
 
 **Mining works like musical chairs in reverse: nobody is knocked out, and one ticket wins.** Computers race to add the next block
@@ -119,13 +140,15 @@ as a later block picks it up in time.
 The aim is that your chance matches your share of the work, so pretending to be a hundred people gains you nothing.
 
 > [!WARNING]
-> **One known gap is still open.** While late tickets are being accepted, a miner can keep making tickets for the round that just
-> ended, already knowing the number to beat. In our simulations, miners who did this earned about 7% more than their share. It
-> has to be solved, or accepted openly, before the rule is final.
+> **Some gaps are still open.** While late tickets are being accepted, a miner can keep making tickets for the round that just
+> ended, already knowing the number to beat. In our simulations, miners who did this earned 7 to 8% more than their share. We have
+> found settings that bring this below 1%, but they make another attack pay better, and they are not adopted yet. A miner can also
+> leave for another coin when a round is nearly decided. Every fix we tested for that brings a new problem.
 
 <p align="center"><img src="docs/round.svg" width="880" alt="One round: 30 blocks of tickets, 10 blocks for late tickets, then 1 block that pays the winner"></p>
 
-**The supply is fixed at 100,000,000 Qid**, all of it mined, released over about 360 years. The reward for each block
+**The proposed supply of a mainnet is exactly 100,000,000 Qid**, released over about 360 years. Nothing has been issued, and test
+units are not part of it. The testnet follows the same schedule so that we can test it. The reward for each block
 steps down 10% about once a year. Some other coins cut theirs in half overnight.
 
 <p align="center"><img src="docs/emission.svg" width="880" alt="The Annual Tenth: the reward climbs to 20 Qid per block, then falls about ten percent a year to a floor of 0.6, while the total mined passes 60 million by year 60, on its way to 100 million"></p>
@@ -137,11 +160,12 @@ check will have to work differently, and that part isn't built.
 
 - **Two signatures on every transfer.** One is Ed25519, which is widely used today. The other is ML-DSA-65, a newer standard
   designed to resist quantum computers. A transfer counts only if both are valid.
-- **Mining on ordinary computers.** Mining uses RandomX, a puzzle designed for normal processors. Qid's version has its own
-  setting (a *salt*), so work done for another chain can't be reused here.
-- **The money adds up after every block.** The node compares every coin in existence with the emission table each time.
-- **History can be replayed.** A node re-checks its whole stored history when it starts, and refuses to start if the file is
-  damaged. Two cases only give a warning: a last record cut short by a crash, which is set aside, and an empty file.
+- **Mining on ordinary computers, on this testnet only.** It uses RandomX, a puzzle designed for normal processors. Qid's version
+  has its own setting (a *salt*), so work done for another chain can't be reused here.
+- **The money adds up after every block.** The node compares all test units in existence with the emission table each time.
+- **History can be replayed.** When it starts, a node checks the rules and signatures of its whole stored history again. It
+  remembers the proof of work it has already checked; the `replay` command computes that again too. It refuses to start if the
+  file is damaged. Two cases only give a warning: a last record cut short by a crash, which is set aside, and an empty file.
 - **A second program.** A separate checker, written in Python, rebuilds the ledger from the raw blocks and must reach the same
   result. It doesn't check signatures or RandomX hashes, and the same author wrote both, so it is not an independent review.
 - **A schedule with a fingerprint.** The whole emission table boils down to one SHA-256 hash, which is committed in the devnet's
@@ -153,7 +177,8 @@ check will have to work differently, and that part isn't built.
 > This is how it runs for us today. **You can't run it yet, because the code isn't here**, and some commands may change before it
 > is. This first version is a devnet: it only ever talks to your own computer.
 
-You will need Rust 1.89 or newer, CMake, a C++ compiler and Python 3. Each node uses about 300 MB of memory and one CPU core.
+You will need Rust 1.89 or newer, CMake, a C++ compiler and Python 3. Each node uses about 300 MB of memory and one CPU core,
+and more cores while it catches up.
 
 **Start a small network.** Run this from the project folder; it takes about 10 to 15 minutes. Four nodes mine 220 blocks, then
 prove that they agree. One of them is killed halfway and has to come back with its history intact:
@@ -196,18 +221,22 @@ cargo run --release -- ctl 19002 status
 
 ## The rules
 
+Where a rule belongs to one network only, the table says so.
+
 | Rule | Value | Status |
 |---|---|---|
-| Supply | Exactly 100,000,000 Qid. No premine, no founder share, no reserve | Decided |
-| Emission | 2.5, 5, 10, then 20 Qid per block; then 10% less about every 382 days; a long floor of 0.6 until about year 299; then a slow fade, ending about year 360 | Decided |
+| Supply of a mainnet | Exactly 100,000,000 Qid. No premine, no founder share, no reserve | Decided; nothing issued |
+| Its schedule | 2.5, 5, 10, then 20 Qid per block; then 10% less about every 382 days; a long floor of 0.6 until about year 299; then a slow fade, ending about year 360 | Decided; the block timing needs a review for RandomQ |
 | Privacy | Every transfer hides sender, receiver and amount | Decided, **not built yet** |
-| Genesis | *Genesis 8192*: a public ceremony with measured qubits | Decided, demo only |
-| Reward maturity | Spendable after 1,000 blocks, about 33 hours | Decided |
-| Proof of work | RandomX | Recommended |
-| Block time | 2 minutes, difficulty adjusted every block | Recommended |
-| Round | 30 blocks, then 10 for late tickets | Recommended, still being tested |
-| Reward split | 20% and all the fees to the miner of the block, 80% to the winner of the round | **Proposal, untested** |
-| Keys | ML-DSA-65 with Ed25519, and an SLH-DSA recovery key | Recommended for visible transfers, to be reworked for private ones; the recovery key is a placeholder |
+| First block of a mainnet | *Genesis 8192*: a public ceremony with measured qubits | Decided; the measuring was practised once on an IBM chip |
+| Work that could secure a mainnet | Quantum work that ordinary computers can check (RandomQ) | Direction decided; **not shown to be possible** |
+| Proof of work, RandomX testnet only | RandomX | Decided |
+| Reward maturity, RandomX testnet | Spendable after 1,000 blocks, about 33 hours | Decided |
+| Block time, RandomX testnet | 2 minutes, difficulty adjusted every block | Proposed; our runs use 3 seconds |
+| Round, RandomX testnet | 30 blocks, then 10 for late tickets | Tested in simulation; the settings are under review |
+| Reward split, RandomX testnet | 20% and all the fees to the miner of the block, 80% to the winner of the round | Tested in simulation; under review |
+| Rewards for quantum work | None proposed | Open |
+| Keys | ML-DSA-65 with Ed25519, and an SLH-DSA recovery key | Proposed for visible transfers, to be reworked for private ones; the recovery key is a placeholder |
 
 ### What this version does not do
 
@@ -218,18 +247,19 @@ cargo run --release -- ctl 19002 status
 
 ## Roadmap
 
-| | Stage | When |
-|---|---|---|
-| ✅ | First draft of the specification, and a laboratory of repeatable experiments | Drafted; some key experiments are still to run |
-| 🔨 | Private devnet: this node and miner | **Now** |
-| 📦 | The core files published here | Soon |
-| 🌐 | Public testnet. Anyone can mine; testnet Qid have no value | Target: **February or March 2027** |
-| 🛡️ | Private transfers built | Before the audits |
-| 🔍 | Independent audits, legal review, and the Genesis 8192 ceremony | Before mainnet |
-| 🚀 | Mainnet | Target: **2027**, only if every stage above is passed |
+These are proposed objectives, not promises. A step counts as done only when dated evidence supports it, and a date moves if the
+evidence is late.
 
-These dates are targets, not promises. Each stage still has to pass its own checks, and mainnet happens only if the audits and
-the legal review come back clean. If something isn't ready, the date moves.
+| Year | Objective |
+|---|---|
+| **2026, now** | A separate baseline for each testnet. The RandomX node runs privately; RandomQ is being built |
+| **2027** | More RandomX testing, and first comparisons of RandomQ simulations with quantum hardware. A public **RandomX testnet** is planned for February or March, if its checks are passed by then |
+| **2028** | Other people and providers repeat the results |
+| **2029** | A candidate protocol is evaluated, and its operation is rehearsed |
+| **2030** | A public decision whether to launch the **RandomQ mainnet**, with the reasons to launch or to wait |
+
+Before the public testnet opens, the lottery's settings have to be decided, the node has to be compared with our laboratory, outside
+review has to begin, and a legal review is due. [What has to be true before a mainnet](https://whitepaper.qid.cash/#readiness)
 
 ### Coming to the explorer
 
@@ -251,18 +281,26 @@ Planned, not built:
 </details>
 
 <details>
-<summary><b>Can I mine it today?</b></summary>
-<br>No. There is no public network yet. The testnet will be the first chance, and testnet Qid have no value.
+<summary><b>Can I mine Qid on my laptop?</b></summary>
+<br>No. No mainnet exists, so there is no Qid to mine. When the RandomX testnet opens to the public, a laptop will be able to mine
+test units there. They have no value and never turn into Qid.
 </details>
 
 <details>
 <summary><b>Can I buy it?</b></summary>
-<br>No. There is no presale, no token sale and no allocation. Every Qid will be mined.
+<br>No. There is no presale, no token sale and no allocation. No Qid exist. Anyone who offers you some is lying.
 </details>
 
 <details>
-<summary><b>Will I need special hardware, or a quantum computer?</b></summary>
-<br>No. Mining is meant for ordinary computers. Quantum hardware appears once, in the public ceremony that makes block 0.
+<summary><b>Will Qid launch on RandomX if RandomQ takes longer?</b></summary>
+<br>No. RandomX will stay a research testnet. If RandomQ needs more work in 2030, we'll publish the outstanding questions and
+continue testing.
+</details>
+
+<details>
+<summary><b>Does a quantum computer secure Qid today?</b></summary>
+<br>No. No mainnet exists, and no quantum computer orders or checks anything in Qid. One was used once, in a practice run for a
+future first block.
 </details>
 
 <details>
@@ -283,7 +321,7 @@ More at [qid.cash](https://qid.cash).
 
 No license has been chosen yet, so all rights are reserved for now.
 
-Nothing here is an offer, an investment, financial advice or a promise of value. Experimental software can fail; never use money
-you cannot lose.
+Nothing here is an offer, an investment, financial advice or a promise of value. There is nothing to buy, so do not pay anyone for
+Qid. Experimental software can fail.
 
 <p align="center"><br><img src="docs/icon.svg" width="72" height="72" alt=""><br><sub>Qid is an experiment by ThinkAnalytica.</sub></p>
