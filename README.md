@@ -56,7 +56,7 @@ If RandomQ isn't ready in 2030, the launch waits. RandomX does not step in, and 
 > [!NOTE]
 > Checking RandomQ on a laptop, at a size that matters, is what we hope to achieve. **We have not shown that it is possible.**
 > [How one experiment would run](https://thinkanalytica.com/randomq/) · [What has run so far](https://thinkanalytica.com/evidence/) ·
-> [The whitepaper, draft 0.5.1](https://whitepaper.qid.cash/)
+> [The whitepaper, draft 0.5.2](https://whitepaper.qid.cash/)
 
 ## See the chain
 
@@ -218,8 +218,8 @@ evidence is late.
 | **2029** | A candidate protocol is evaluated, and its operation is rehearsed |
 | **2030** | A public decision whether to launch the **RandomQ mainnet**, with the reasons to launch or to wait |
 
-Before the public testnet opens, the lottery's settings have to be decided, the node has to be compared with our laboratory, outside
-review has to begin, and a legal review is due. [What has to be true before a mainnet](https://whitepaper.qid.cash/#readiness)
+The node has been compared with our laboratory. Before a public testnet opens, its settings have to be decided, outside review has to
+begin, and a legal review is due. [What has to be true before a mainnet](https://whitepaper.qid.cash/#readiness)
 
 ## Straight answers
 
