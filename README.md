@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>A research project for digital cash. Can ordinary computers verify quantum work?</b><br>
-  The future home of its testnet code, and a look at the explorer we are building for it.
+  The future home of its testnet code, and a look at its <a href="https://explorer.qid.cash">explorer</a>, which is open.
 </p>
 
 <p align="center">
@@ -20,12 +20,12 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.webp" width="880" alt="Fifteen seconds of the Qid explorer: a corridor of streaming neon text with block windows, which bends into a ring, twists into a drill, splits in two, and flies to the Genesis field">
+  <a href="https://explorer.qid.cash"><img src="docs/explorer-demo.webp" width="880" alt="Fifteen seconds of the Qid Explorer: blocks arrive, a round is paid, the ring with its needle turns, then the recorded test chain is checked and an attempt to cheat is caught"></a>
 </p>
 
 > [!IMPORTANT]
 > **Research stage. No mainnet exists, no Qid exist, and there is nothing to buy.**
-> The code isn't in this repository yet; for now there is only this page and its pictures.
+> The code isn't in this repository yet; for now there are only this page, its pictures and two small test files.
 >
 > **Qid is an experiment. We will never push an exchange listing.** Qid is for mining, holding and using as currency, not for
 > price speculation.
@@ -42,90 +42,50 @@ to a mainnet, a network whose units are meant to be used as money.
 | **Its job** | A classical reference: how a network behaves when computers crash, split or cheat | To measure what it costs an ordinary computer to check work done by a quantum processor |
 | **Computers** | Ordinary processors | Simulators and comparison programs first, quantum processors later |
 | **Order of records** | Proof of work | One designated sequencer, checked by two followers. That is not decentralised |
-| **Today** | Runs privately on one computer | In development. It has not run yet |
-| **Can you join?** | Not yet. Target: February or March 2027, if its checks are passed by then | Not yet. No date is set |
+| **Simulation on our own computers** | Yes. The lottery, block space and security were simulated. | Yes. An earlier prototype and version 1, on one computer. |
+| **Run on quantum hardware** | Not needed. It uses ordinary processors. | No. Nothing from RandomQ has been sent to a quantum computer. |
+| **Tested by us, against our own rules** | Yes, with automated tests and private networks on one computer. The lottery’s settings are under review. | Under way. The figures of version 1 will be published after its review. |
+| **Verified by somebody independent** | No. Nobody outside the project has reviewed or repeated a result. | No. Nobody outside the project has reviewed or repeated a result. |
+| **Public network** | None. Planned for February or March 2027, if its checks are passed by then. | None. No date is set. |
 | **Can it become a mainnet?** | **No, never** | Only if independent testing supports it. The target is 2030 |
+
+A quantum computer was used once, for the rehearsal of Genesis 8192. That rehearsal belongs to neither testnet.
 
 If RandomQ isn't ready in 2030, the launch waits. RandomX does not step in, and no test balance ever turns into Qid.
 
 > [!NOTE]
 > Checking RandomQ on a laptop, at a size that matters, is what we hope to achieve. **We have not shown that it is possible.**
 > [How one experiment would run](https://thinkanalytica.com/randomq/) · [What has run so far](https://thinkanalytica.com/evidence/) ·
-> [The whitepaper, draft 0.5](https://whitepaper.qid.cash/)
+> [The whitepaper, draft 0.5.1](https://whitepaper.qid.cash/)
 
 ## See the chain
 
-What you just watched is the **Qid explorer**. A block explorer is a tool for looking inside a blockchain, and most of them are
-plain tables. This one is a place: four giant terminals, a chain of neon windows running back into the dark, and one prompt.
-You fly through it, and you reshape it by typing code.
+The **[Qid Explorer](https://explorer.qid.cash)** is open. An explorer is a page for looking inside a blockchain. A green switch lets you
+choose between two chains:
 
-> [!NOTE]
-> There is no public version of the explorer to try yet, and its code stays private. Everything it shows is **simulated**,
-> including the qubits: the 8,192-bit Genesis field comes from a demo ceremony that used a simulated device. Only the emission
-> schedule is real. Connecting the explorer to real blocks is planned.
+| | **Demo** | **Testnet** |
+|---|---|---|
+| What you see | An invented chain that follows the RandomX testnet's rules | A recording of a private test: 1,060 blocks, mined with RandomX by four nodes on one Mac |
+| Blocks | A new one about every 3 seconds | From block 1 to block 1,060. You can play it back |
+| Can you check it? | No, it is invented | **Yes.** Your own browser does it |
 
-It shows a chain like the one on the RandomX testnet, and everything in it stands for a part of Qid's design. Private transfers,
-their proofs and the Genesis 8192 block are not in the node yet:
+It is not a live network, because no public Qid testnet exists yet. Nothing it shows has value or ever turns into Qid.
 
-| What you see | What it is |
-|---|---|
-| **The floor** | Mining attempts. Lucky hashes run hot, pink and amber; ordinary ones stay cool |
-| **The left wall** | Transfers. Sender, receiver and amount are bars, because Qid is designed to be private by default |
-| **The right wall** | Network chatter: peers, relays, tickets, proofs |
-| **The ceiling** | The rules, written as code |
-| **The windows** | Blocks. Each new one slams in at the front and pushes the rest back |
-| **The light at the end** | Block 0, *Genesis 8192*: 8,192 bits, exactly 4,096 ones and 4,096 zeros |
-| **The seat bar** | The current round. 30 blocks, 30 seats, and the lowest ticket glows |
+<p align="center"><img src="docs/explorer-chain.webp" width="880" alt="The first page: the number of blocks, a search field, the newest blocks as small windows, and the current round with its thirty seats"></p>
 
-### You reshape it by typing
+### Don't trust it, check it
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/ring.webp" alt="The corridor bent into a ring of thirty seats around a list of tickets"><br>
-      <b><code>round(6139)</code></b><br>The corridor bends into a ring of 30 seats. The lowest ticket so far burns gold.</td>
-    <td width="50%"><img src="docs/mine.webp" alt="The corridor twisted into a spiral, with the block windows fanned out"><br>
-      <b><code>mine()</code></b><br>The room becomes a drill, and the chain fans out into a spiral staircase.</td>
-  </tr>
-  <tr>
-    <td><img src="docs/quantum.webp" alt="The corridor swaying, every letter doubled in pink and cyan"><br>
-      <b><code>quantum()</code></b><br>Everything sways in two states at once. <code>measure()</code> collapses it.</td>
-    <td><img src="docs/shield.webp" alt="Every word on the walls replaced by glowing bars"><br>
-      <b><code>shield()</code></b><br>Everything redacted, for effect. In the real design sender, receiver and amount are hidden; blocks, tickets and rewards stay public.</td>
-  </tr>
-  <tr>
-    <td><img src="docs/tty.webp" alt="A flat terminal with block windows stacked vertically"><br>
-      <b><code>tty()</code></b><br>The walls fold flat into one plain terminal, and blocks scroll up like output.</td>
-    <td><img src="docs/genesis.webp" alt="A large glowing field of 8,192 coloured bits above a window titled block 0"><br>
-      <b><code>block(0)</code></b><br>Warp to the far end of the chain, where the light is block 0.</td>
-  </tr>
-</table>
+One button makes your browser work through the whole recording from its raw bytes. Then you can try to cheat, and see how it's caught. The check can't show that
+the blocks were really mined, and it doesn't check the signatures.
 
-Your code is coloured as you type, the tab key finishes it, and a typo gets a proper compiler error:
+<p align="center"><img src="docs/explorer-caught.webp" width="880" alt="Caught: block 401 pays 600 units for round 12, but its pot holds 60"></p>
 
-<p align="center"><img src="docs/error.webp" width="760" alt="error: cannot find quantam in this scope. did you mean quantum()?"></p>
+### The music stops
 
-When a round settles, everything stops dead so you can read who won. Then it all rushes on.
+Thirty blocks make a round, and the lowest ticket wins. Sometimes a block that lost the race for its place still wins the round. That happened once in the
+recording, in [round 6](https://explorer.qid.cash/#/testnet/round/6):
 
-<p align="center"><img src="docs/music.webp" width="760" alt="The corridor frozen, with a gold window reading: The music stopped. Lowest ticket wins the round."></p>
-
-<details>
-<summary><b>What you can type, and how it looks on a phone</b></summary>
-<br>
-
-| Code | What it does |
-|---|---|
-| `block(1042)`, `block(tip - 5)`, `chain[-5]` | Fly to a block |
-| `block(1042).transfers` | A block's transfers, as much of them as anyone may see |
-| `round(6139)`, `round(6139).tickets` | A round as a ring, or as a list with the lowest ticket first |
-| `find(0x9c41)` | Look for a recent block by the start of its id |
-| `supply` | What is mined, what comes next, and when it ends |
-| `view_key()` | What *you* would see of your own transfer (a made-up example) |
-| `mine()` `quantum()` `shield()` `tty()` | Change the room. Combine them: `mine() + quantum()`. `measure()` ends `quantum()` |
-| `speed = 2`, `glow = 2`, `wobble = 3` | Tune it |
-| `freeze()`, `clear()`, `live()`, `help()` | Stop, reset, jump to the newest block, list everything |
-
-<p align="center"><img src="docs/phone.webp" width="260" alt="The explorer on a phone: the corridor, a block window, the prompt and six keycap buttons"></p>
-</details>
+<p align="center"><img src="docs/explorer-late-winner.webp" width="880" alt="Round 6 of the recording: a dotted needle, because a late ticket by test node 2 won"></p>
 
 ## The RandomX testnet node
 
@@ -252,7 +212,7 @@ evidence is late.
 
 | Year | Objective |
 |---|---|
-| **2026, now** | A separate baseline for each testnet. The RandomX node runs privately; RandomQ is being built |
+| **2026, now** | A separate baseline for each testnet. The RandomX node runs privately; RandomQ's first version runs in simulation |
 | **2027** | More RandomX testing, and first comparisons of RandomQ simulations with quantum hardware. A public **RandomX testnet** is planned for February or March, if its checks are passed by then |
 | **2028** | Other people and providers repeat the results |
 | **2029** | A candidate protocol is evaluated, and its operation is rehearsed |
@@ -260,18 +220,6 @@ evidence is late.
 
 Before the public testnet opens, the lottery's settings have to be decided, the node has to be compared with our laboratory, outside
 review has to begin, and a legal review is due. [What has to be true before a mainnet](https://whitepaper.qid.cash/#readiness)
-
-### Coming to the explorer
-
-Planned, not built:
-
-- [ ] `connect("devnet")`: the same room, showing real blocks from a node on your own computer
-- [ ] `fork()`: the corridor splits in two when two miners find a block at once, and one side wins
-- [ ] `watch(round)`: the ring fills seat by seat, live
-- [ ] `diff(a, b)`: two blocks side by side, with the differences lit
-- [ ] `rewind(n)`: time runs backwards
-- [ ] `theme("ice")`: the whole room re-lit
-- [ ] `listen()`: every attempt a tick, every block a chord, until the music really does stop
 
 ## Straight answers
 
